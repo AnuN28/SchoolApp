@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container border border-2 shadow mt-5 p-5 w-50">
+  <h4 class="text-center fst-italic">School Details</h4>
+    <table class="table table-bordered mt-4 fs-3 text-light text-center">
+        <tr>
+            <th>Name</th>
+            <td>{{school.name}}</td>
+        </tr>
+        <tr>
+            <th>Principal</th>
+            <td>{{school.principal}}</td>
+        </tr>
+        <tr>
+            <th>Location</th>
+            <td>{{school.location}}</td>
+        </tr>
+    </table>
+    <div class="text-center">
+        {% if user.is_authenticated %}
+        {% if user.is_superuser == False %}
+        {% if can_join == True %}
+        <a class="btn btn-light" href="{% url 'app:studentjoin' school.id %}">Join Now</a>
+        {% endif %}
+        {% if is_student == True %}
+        <a class="btn btn-light" href="{% url 'app:studentleave' %}">Leave Now</a>
+        {% endif %}
+
+    {% endif %}
+    {% endif %}
+    </div>
+
+    {% if user.is_authenticated %}
+    {% if user.is_superuser == True %}
+    <h4 class="text-center">List of Students</h4>
+    <ol>
+        {% for j in school.students.all %}
+        <li>
+            <b class="me-4">Student Name:{{j.name}}</b>
+            <b class="me-4">Age:{{j.age}}</b>
+            <b class="me-4">Place:{{j.place}}</b>
+            {% endfor %}
+        </li>
+    </ol>
+    {% endif %}
+    {% endif %}
+
+
+</div>
+{% endblock %}
+
